@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-dark: #B8860B;
+  
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-bg-alt: var(--theme-bg-alt);
+  --color-theme-text: var(--theme-text);
+  --color-theme-text-muted: var(--theme-text-muted);
+  --color-theme-border: var(--theme-border);
+  --color-theme-glass: var(--theme-glass);
+  --color-theme-glass-border: var(--theme-glass-border);
+  --color-theme-overlay: var(--theme-overlay);
+  
+  --font-sans: "Montserrat", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", ui-serif, Georgia, serif;
+}
+
+:root {
+  /* LIGHT MODE */
+  --theme-bg: #F5F2ED;
+  --theme-bg-alt: #FFFFFF;
+  --theme-text: #050505;
+  --theme-text-muted: #555555;
+  --theme-border: rgba(0, 0, 0, 0.1);
+  --theme-glass: rgba(255, 255, 255, 0.8);
+  --theme-glass-border: rgba(212, 175, 55, 0.3);
+  --theme-overlay: rgba(245, 242, 237, 0.85);
+}
+
+.dark {
+  /* DARK MODE */
+  --theme-bg: #050505;
+  --theme-bg-alt: #0A0A0A;
+  --theme-text: #F5F2ED;
+  --theme-text-muted: rgba(255, 255, 255, 0.6);
+  --theme-border: rgba(255, 255, 255, 0.15);
+  --theme-glass: rgba(255, 255, 255, 0.03);
+  --theme-glass-border: rgba(212, 175, 55, 0.2);
+  --theme-overlay: rgba(5, 5, 5, 0.85);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-theme-bg);
+  color: var(--color-theme-text);
+  overflow-x: hidden;
+  direction: rtl;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-theme-text);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F2D06B 50%, #B8860B 100%);
+}
+
+.hero-overlay {
+  background: linear-gradient(to top, var(--color-theme-bg) 0%, var(--color-theme-overlay) 60%, transparent 100%);
+}
+
+.glass {
+  background: var(--color-theme-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-theme-glass-border);
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.format-badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-brand-gold-dark);
+  border: 1px solid var(--color-brand-gold);
+  font-weight: bold;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dark .format-badge {
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--color-brand-gold);
+}
+
+/* Custom Scrollbar for Luxury Feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-theme-bg); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-gold); 
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold-dark); 
+}
